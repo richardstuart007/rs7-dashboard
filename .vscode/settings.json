@@ -1,0 +1,16 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.inlineSuggest.enabled": false,
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#5b21b6",
+    "titleBar.activeForeground": "#ffffff",
+    "titleBar.inactiveBackground": "#5b21b6",
+    "titleBar.inactiveForeground": "#e5e7eb",
+    "activityBar.background": "#5b21b6",
+    "activityBar.foreground": "#ffffff"
+  }
+}
