@@ -14,6 +14,13 @@ import { startDevServer, checkPort, openInExplorer, openInVSCode } from '@/app/a
 import { MyButton } from 'rs7-shared/MyButton'
 import MyBox from 'rs7-shared/MyBox'
 
+//
+//  Link-look overrides for MyButton: no height/padding, transparent background, underline on hover
+//
+const linkButtonClass = 'h-auto md:h-auto px-0 md:px-0 bg-transparent hover:bg-transparent hover:underline'
+const appNameLinkClass = `${linkButtonClass} text-sm font-medium`
+const projectPathLinkClass = `${linkButtonClass} text-blue-600`
+
 export default function OwnerPage() {
   return (
     <main className='px-6 py-10'>
@@ -90,23 +97,24 @@ function DevSection({ apps }: { apps: AppConfig[] }) {
           {apps.map((app) => {
             const githubUrl = app.githubRepo ? `https://github.com/richardstuart007/${app.githubRepo}` : undefined
             const vercelUrl = app.vercelProject ? `https://vercel.com/richardstuart007s-projects/${app.vercelProject}` : undefined
+            const appColor = app.color ?? '#2563eb'
             return (
               <tr key={`dev-${app.name}`}>
                 <td className='py-1 pr-4 align-top text-sm font-medium whitespace-nowrap'>
                   {app.projectPath ? (
-                    <button onClick={() => openInVSCode(app.projectPath!)} className='hover:underline'
-                      style={{ color: app.color ?? '#2563eb' }}>
+                    <MyButton onClick={() => openInVSCode(app.projectPath!)} overrideClass={appNameLinkClass}
+                      style={{ color: appColor }}>
                       {app.name}
-                    </button>
+                    </MyButton>
                   ) : (
                     <span className='text-gray-700'>{app.name}</span>
                   )}
                 </td>
                 <td className='py-1 pr-4 align-top text-xs whitespace-nowrap'>
                   {app.projectPath ? (
-                    <button onClick={() => openInExplorer(app.projectPath!)} className='text-blue-600 hover:underline'>
+                    <MyButton onClick={() => openInExplorer(app.projectPath!)} overrideClass={projectPathLinkClass}>
                       {app.projectPath}
-                    </button>
+                    </MyButton>
                   ) : (
                     <span className='text-gray-400'>{app.projectPath}</span>
                   )}
