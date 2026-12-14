@@ -27,7 +27,7 @@ export const apps: AppConfig[] = [
   {
     category: 'production',
     name: "Bridge School",
-    url: process.env.NEXT_PUBLIC_BRIDGE_SCHOOL_URL ?? "https://rs7-bridgeschool.vercel.app/",
+    url: process.env.NEXT_PUBLIC_BRIDGE_SCHOOL_URL,
     projectPath: buildProjectPath('rs7-bridgeschool'),
     githubRepo: "rs7-bridgeschool",
     vercelProject: "rs7-bridgeschool",
@@ -44,15 +44,6 @@ export const apps: AppConfig[] = [
         <li class="mb-1">History of your quiz results</li>
       </ul>
     `,
-  },
-  {
-    category: 'production',
-    name: "Bridge School Dev",
-    url: process.env.NEXT_PUBLIC_BRIDGE_SCHOOL_DEV_URL ?? "https://rs7-bridgeschool-dev.vercel.app/",
-    projectPath: buildProjectPath('rs7-bridgeschool'),
-    githubRepo: "rs7-bridgeschool",
-    vercelProject: "rs7-bridgeschool-dev",
-    description: `<p class="mb-3">Development version of Bridge School for testing new features before release.</p>`,
   },
   {
     category: 'production',
@@ -78,10 +69,10 @@ export const apps: AppConfig[] = [
   {
     category: 'production',
     name: "Bridge Tracker",
-    url: process.env.NEXT_PUBLIC_BRIDGE_TRACKER_URL ?? "https://rs7-bridge.vercel.app/",
+    url: process.env.NEXT_PUBLIC_BRIDGE_TRACKER_URL,
     projectPath: buildProjectPath('rs7-bridge-tracker'),
     githubRepo: "rs7-bridge-tracker",
-    vercelProject: "rs7-bridge",
+    vercelProject: "rs7-bridge-tracker",
     showOnHome: true,
     description: `
                 <p class="text-base font-semibold text-gray-900 mb-2">What's included</p>
@@ -114,7 +105,7 @@ export const apps: AppConfig[] = [
   {
     category: 'production',
     name: "Chess",
-    url: process.env.NEXT_PUBLIC_CHESS_ANALYSIS_URL ?? "https://rs7-chess.vercel.app/",
+    url: process.env.NEXT_PUBLIC_CHESS_ANALYSIS_URL,
     projectPath: buildProjectPath('rs7-chess'),
     githubRepo: "rs7-chess",
     vercelProject: "rs7-chess",
@@ -176,7 +167,7 @@ export const apps: AppConfig[] = [
     name: "Bridge Tracker",
     projectPath: buildProjectPath('rs7-bridge-tracker'),
     githubRepo: "rs7-bridge-tracker",
-    vercelProject: "rs7-bridge",
+    vercelProject: "rs7-bridge-tracker",
     color: "#db2777",
     colorForeground: "#ffffff",
     variants: [
@@ -214,19 +205,19 @@ export const apps: AppConfig[] = [
   {
     category: 'other',
     name: "Host Vercel",
-    url: process.env.NEXT_PUBLIC_HOST_VERCEL_URL ?? "https://vercel.com/richardstuart007s-projects",
+    url: process.env.NEXT_PUBLIC_HOST_VERCEL_URL,
     description: `<p class="mb-3">Manage deployments and projects hosted on Vercel.</p>`,
   },
   {
     category: 'other',
     name: "GitHub",
-    url: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/",
+    url: process.env.NEXT_PUBLIC_GITHUB_URL,
     description: `<p class="mb-3">Code repositories and version control on GitHub.</p>`,
   },
   {
     category: 'other',
     name: "Cloudflare",
-    url: process.env.NEXT_PUBLIC_CLOUDFLARE_URL ?? "https://dash.cloudflare.com/login",
+    url: process.env.NEXT_PUBLIC_CLOUDFLARE_URL,
     description: `<p class="mb-3">DNS, CDN, and security management via Cloudflare.</p>`,
   },
 ];
