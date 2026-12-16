@@ -26,16 +26,16 @@ export type PrivacyPolicy = {
 export const privacyPolicies: PrivacyPolicy[] = [
   {
     slug: "bridge-quiz",
-    appName: "Bridge Quiz",
-    lastUpdated: "29 November 2026",
+    appName: "rs7 Bridge Quiz",
+    lastUpdated: "17 December 2026",
     intro: [
-      'Bridge Quiz is a free app for practising contract bridge bidding. It is published by Richard Stuart ("we").',
+      'rs7 Bridge Quiz is a free app for practising contract bridge bidding. It is published by Richard Stuart ("we").',
     ],
     sections: [
       {
         heading: "Information we collect",
         paragraphs: [
-          "None. Bridge Quiz does not collect, store or share any personal information or usage data.",
+          "None. rs7 Bridge Quiz does not collect, store or share any personal information or usage data.",
         ],
         bullets: [
           "There are no accounts, logins or sign-ups.",
@@ -54,7 +54,7 @@ export const privacyPolicies: PrivacyPolicy[] = [
       {
         heading: "Children",
         paragraphs: [
-          "Bridge Quiz is not directed at children and collects no information from anyone, including children.",
+          "rs7 Bridge Quiz is not directed at children and collects no information from anyone, including children.",
         ],
       },
       {
