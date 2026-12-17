@@ -57,7 +57,7 @@ export const apps: AppConfig[] = [
   },
   {
     category: 'production',
-    name: "rs7 Bridge Quiz",
+    name: "Bridge Quiz",
     url: "https://github.com/richardstuart007/rs7-bridgequiz-native/releases/latest/download/rs7BridgeQuiz.apk",
     projectPath: buildProjectPath('rs7-bridgequiz-native'),
     githubRepo: "rs7-bridgequiz-native",
