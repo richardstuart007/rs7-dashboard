@@ -48,7 +48,7 @@ export const apps: AppConfig[] = [
   {
     category: 'production',
     name: "Bridge School",
-    url: "https://github.com/richardstuart007/bridgeschool-native/releases/latest/download/AndroidBridgeschool.apk",
+    url: "https://github.com/richardstuart007/rs7-bridgeschool-native/releases/latest/download/rs7BridgeSchool.apk",
     projectPath: buildProjectPath('rs7-bridgeschool-native'),
     githubRepo: "rs7-bridgeschool-native",
     showOnHome: true,

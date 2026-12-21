@@ -27,8 +27,8 @@ Split agreed 2026-12-17: on #code the Quiz link returned 200 but the School link
 - [x] Gate (Quiz): rs7BridgeQuiz.apk link returns 200 (checked 2026-12-17)
 - [x] Bridge Quiz card in apps.ts: url → new rs7 link (inventory row 2), name → "rs7 Bridge Quiz"
 - [x] Update the bridge-quiz entry in privacyPolicies.ts in place: appName "rs7 Bridge Quiz", lastUpdated "17 December 2026", "Bridge Quiz" → "rs7 Bridge Quiz" in the intro, "Information we collect" and "Children" text; slug stays "bridge-quiz"
-- [ ] Gate (School): user has run the first release in rs7-bridgeschool-native, and the rs7BridgeSchool.apk link returns 200
-- [ ] Bridge School Android card in apps.ts: url → new rs7 link (inventory row 1). Name stays "Bridge School" (the RS7 prefix now comes from the brand step below; this replaces decision A's "rs7 Bridge School")
+- [x] Gate (School): user has run the first release in rs7-bridgeschool-native, and the rs7BridgeSchool.apk link returns 200 (checked 2026-12-22: 200; user confirmed this is the link to use)
+- [x] Bridge School Android card in apps.ts: url → new rs7 link (inventory row 1). Name stays "Bridge School" (the RS7 prefix now comes from the brand step below; this replaces decision A's "rs7 Bridge School")
 
 ### RS7 brand prefix on the home page cards (agreed 2026-12-17)
 Style: "RS7" in bold amber (text-amber-300) with wide letter spacing, then the white app name. Scope: the 5 home page cards (Website: Bridge School, Bridge Tracker, Chess; Android: Bridge School, Bridge Quiz) and each card's "?" popup heading. /owner is unchanged.
@@ -65,11 +65,14 @@ Style: "RS7" in bold amber (text-amber-300) with wide letter spacing, then the w
 ### src/config/apps.ts (brand step)
 - Bridge Quiz Android card name "rs7 Bridge Quiz" → "Bridge Quiz"; the prefix now supplies "RS7"
 
+### src/config/apps.ts (School link, #code 2026-12-22)
+- Bridge School Android card: url changed from the old bridgeschool-native/AndroidBridgeschool.apk release link to https://github.com/richardstuart007/rs7-bridgeschool-native/releases/latest/download/rs7BridgeSchool.apk (link checked: 200). Name unchanged ("Bridge School", RS7 shown below)
+
 ## Testing
 - [ ] Open / and confirm all 5 cards (Website: Bridge School, Bridge Tracker, Chess; Android: Bridge School, Bridge Quiz) show a small bold italic red "RS7" centred on its own line below the white name, readable on both the blue and green tiles
 - [ ] Confirm the Android Bridge Quiz card reads "Bridge Quiz" with RS7 below (no leftover "rs7" in the name) and downloads rs7BridgeQuiz.apk
 - [ ] Click "?" on a few cards and confirm the popup heading shows a small italic "RS7" in darker red on the line below the name
 - [ ] Open /owner and confirm its cards and table show no RS7 prefix
-- [ ] Confirm the Bridge School Android card still has its old link until its release
+- [ ] On the Android Bridge School card, click the card and confirm it downloads rs7BridgeSchool.apk (from rs7-bridgeschool-native)
 - [ ] On the Bridge Quiz card, click "Privacy policy" and confirm the popup reads "rs7 Bridge Quiz — Privacy Policy", Last updated 17 December 2026
 - [ ] Open /privacy/bridge-quiz and confirm the same text, with "rs7 Bridge Quiz" in the intro, "Information we collect" and "Children" sections, and the contact email at the bottom
