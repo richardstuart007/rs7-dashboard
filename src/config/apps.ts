@@ -271,6 +271,12 @@ export const apps: AppConfig[] = [
   },
   {
     category: 'other',
+    name: "GitHub Rachael",
+    url: "https://github.com/rstu746",
+    description: `<p class="mb-3">Code repositories for the iPhone versions of the apps.</p>`,
+  },
+  {
+    category: 'other',
     name: "Cloudflare",
     url: process.env.NEXT_PUBLIC_CLOUDFLARE_URL,
     description: `<p class="mb-3">DNS, CDN, and security management via Cloudflare.</p>`,
