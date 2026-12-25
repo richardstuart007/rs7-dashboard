@@ -1,8 +1,7 @@
 //==============================================================================================
 //  1) DESCRIPTION
 //    Home — public landing page; renders the dashboard heading, then "Website",
-//    "Android Download", "iPhone" and "Android Test" sections of AppCard tiles,
-//    built from the showOnHome apps in the app registry.
+//    "Android Download" and "iPhone" sections of AppCard tiles, built from the showOnHome apps in the app registry.
 //
 //  3) CHANGE HISTORY
 //    2026-10-24 — split the single grid into "Website" and "Android Download"
@@ -12,9 +11,10 @@
 //    2026-12-25 — new "iPhone" (slate) and "Android Test" (purple) sections
 //    2026-12-25 — heading is now "RS7 Dashboard"
 //    2026-12-26 — heading uses BrandName (RS7 in red, the rest black)
+//    2026-12-26 — "Android Test" section moved to the unlisted /android-test page
 //==============================================================================================
 import HomeSection from "@/components/HomeSection";
-import { homeWebsiteApps, homeAndroidApps, homeIphoneApps, homeAndroidTestApps } from "@/config/apps";
+import { homeWebsiteApps, homeAndroidApps, homeIphoneApps } from "@/config/apps";
 import BrandName from "@/components/BrandName";
 
 export default function Home() {
@@ -40,13 +40,6 @@ export default function Home() {
         apps={homeIphoneApps}
         bgClass="bg-slate-100"
         cardBgClass="bg-slate-800 hover:bg-slate-900"
-        nameTextClass="text-white"
-      />
-      <HomeSection
-        title="Android Test"
-        apps={homeAndroidTestApps}
-        bgClass="bg-purple-50"
-        cardBgClass="bg-purple-900 hover:bg-purple-950"
         nameTextClass="text-white"
       />
     </main>

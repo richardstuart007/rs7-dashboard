@@ -16,7 +16,7 @@ export interface AppConfig {
   variants?: DevVariant[];
   showOnHome?: boolean;
   androidDownload?: boolean;
-  androidTest?: boolean; // Android test build: home page "Android Test" panel
+  androidTest?: boolean; // Android test build: unlisted /android-test page
   iphoneDownload?: boolean; // TestFlight link: home page "iPhone" panel
   description?: string;
   color?: string;
@@ -65,6 +65,26 @@ export const apps: AppConfig[] = [
     showOnHome: true,
     androidDownload: true,
     description: `<p class="mb-3">Android quiz app from Bridge School: offline bidding quizzes on the lesson subjects, showing the correct answer after each question. Results are not saved.</p>`,
+  },
+  {
+    category: 'production',
+    name: "Bridge Tracker",
+    url: "https://github.com/richardstuart007/rs7-bridge-tracker-native/releases/latest/download/rs7BridgeTracker.apk",
+    projectPath: buildProjectPath('rs7-bridge-tracker-native'),
+    githubRepo: "rs7-bridge-tracker-native",
+    showOnHome: true,
+    androidDownload: true,
+    description: `<p class="mb-3">Android app version of Bridge Tracker: bridge results and player rankings.</p>`,
+  },
+  {
+    category: 'production',
+    name: "Chess",
+    url: "https://github.com/richardstuart007/rs7-chess-native/releases/latest/download/rs7Chess.apk",
+    projectPath: buildProjectPath('rs7-chess-native'),
+    githubRepo: "rs7-chess-native",
+    showOnHome: true,
+    androidDownload: true,
+    description: `<p class="mb-3">Android app version of Chess: game analysis and study tools.</p>`,
   },
   {
     category: 'production',

@@ -12,8 +12,11 @@
 //                 Terminal tab titles start with RS7
 //    2026-12-26 — Production box shows a link to each privacy policy page (the only
 //                 place they are linked from)
+//    2026-12-26 — Production box also links to the unlisted /android-test page,
+//                 opening in the same tab
 //==============================================================================================
 import { useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
 import AppCard from '@/components/AppCard'
 import BrandName from '@/components/BrandName'
 import type { AppConfig } from '@/config/apps'
@@ -36,18 +39,25 @@ const projectPathLinkClass = `${linkButtonClass} text-blue-600`
 //  its lowercase brand is dropped because BrandName adds the red RS7
 //
 const privacyLinks = privacyPolicies.map((policy) => ({
-  slug: policy.slug,
   href: `/privacy/${policy.slug}`,
   label: `${policy.appName.replace(new RegExp(`^${BRAND_PREFIX} `, 'i'), '')} privacy policy`,
 }))
+
+//
+//  Look of the links under the Production cards (Android Test and the privacy policies)
+//
+const productionLinkClass = 'inline-block mt-3 mr-4 text-xs hover:underline'
 
 export default function OwnerPage() {
   return (
     <main className='px-6 py-10'>
       <h1 className='text-xl font-semibold mb-8 text-center'><BrandName name='Admin Dashboard' /></h1>
       <Section title='Production' apps={productionApps} showBrandPrefix>
+        <Link href='/android-test' className={productionLinkClass}>
+          <BrandName name='Android Test' />
+        </Link>
         {privacyLinks.map((link) => (
-          <a key={link.slug} href={link.href} target='_blank' rel='noreferrer' className='inline-block mt-3 mr-4 text-xs hover:underline'>
+          <a key={link.href} href={link.href} target='_blank' rel='noreferrer' className={productionLinkClass}>
             <BrandName name={link.label} />
           </a>
         ))}
