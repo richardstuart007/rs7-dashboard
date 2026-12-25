@@ -16,7 +16,8 @@ export interface AppConfig {
   variants?: DevVariant[];
   showOnHome?: boolean;
   androidDownload?: boolean;
-  privacySlug?: string; // key into privacyPolicies; shows a "Privacy policy" popup link on the card
+  androidTest?: boolean; // Android test build: home page "Android Test" panel
+  iphoneDownload?: boolean; // TestFlight link: home page "iPhone" panel
   description?: string;
   color?: string;
   colorForeground?: string;
@@ -63,7 +64,6 @@ export const apps: AppConfig[] = [
     githubRepo: "rs7-bridgequiz-native",
     showOnHome: true,
     androidDownload: true,
-    privacySlug: "bridge-quiz",
     description: `<p class="mb-3">Android quiz app from Bridge School: offline bidding quizzes on the lesson subjects, showing the correct answer after each question. Results are not saved.</p>`,
   },
   {
@@ -111,6 +111,61 @@ export const apps: AppConfig[] = [
     vercelProject: "rs7-chess",
     showOnHome: true,
     description: `<p class="mb-3">Chess game analysis and study tools.</p>`,
+  },
+
+  // ---- iPhone (TestFlight) ----
+  {
+    category: 'production',
+    name: "Bridge Quiz",
+    url: "https://testflight.apple.com/join/n27vRdmz",
+    projectPath: buildProjectPath('rs7-bridgequiz-native'),
+    githubRepo: "rs7-bridgequiz-native",
+    showOnHome: true,
+    iphoneDownload: true,
+    description: `<p class="mb-3">iPhone version of Bridge Quiz: offline bidding quizzes on the lesson subjects, showing the correct answer after each question. Results are not saved.</p>
+      <p class="mb-3">First install Apple's free TestFlight app from the App Store, then open the link below on your iPhone. TestFlight always offers the latest version.</p>`,
+  },
+
+  // ---- Android test builds (GitHub "test" pre-release of each native repo) ----
+  {
+    category: 'production',
+    name: "Bridge School",
+    url: "https://github.com/richardstuart007/rs7-bridgeschool-native/releases/download/test/rs7BridgeSchool-test.apk",
+    projectPath: buildProjectPath('rs7-bridgeschool-native'),
+    githubRepo: "rs7-bridgeschool-native",
+    showOnHome: true,
+    androidTest: true,
+    description: `<p class="mb-3">Latest Android test build of Bridge School, for trying changes before they are released. Installs alongside the live app, so you can keep both on the phone.</p>`,
+  },
+  {
+    category: 'production',
+    name: "Bridge Quiz",
+    url: "https://github.com/richardstuart007/rs7-bridgequiz-native/releases/download/test/rs7BridgeQuiz-test.apk",
+    projectPath: buildProjectPath('rs7-bridgequiz-native'),
+    githubRepo: "rs7-bridgequiz-native",
+    showOnHome: true,
+    androidTest: true,
+    description: `<p class="mb-3">Latest Android test build of Bridge Quiz, for trying changes before they are released. <span class="font-semibold text-gray-900">Installs over the live app</span>, replacing it on the phone.</p>`,
+  },
+  {
+    category: 'production',
+    name: "Bridge Tracker",
+    url: "https://github.com/richardstuart007/rs7-bridge-tracker-native/releases/download/test/rs7BridgeTracker-test.apk",
+    projectPath: buildProjectPath('rs7-bridge-tracker-native'),
+    githubRepo: "rs7-bridge-tracker-native",
+    showOnHome: true,
+    androidTest: true,
+    description: `<p class="mb-3">Latest Android test build of Bridge Tracker, for trying changes before they are released. <span class="font-semibold text-gray-900">Installs over the live app</span>, replacing it on the phone.</p>`,
+  },
+  {
+    category: 'production',
+    name: "Chess",
+    url: "https://github.com/richardstuart007/rs7-chess-native/releases/download/test/rs7Chess-test.apk",
+    projectPath: buildProjectPath('rs7-chess-native'),
+    githubRepo: "rs7-chess-native",
+    showOnHome: true,
+    androidTest: true,
+    description: `<p class="mb-3">Latest Android test build of Chess, for trying changes before they are released. Installs alongside the live app, so you can keep both on the phone.</p>`,
   },
 
   // ---- Dev (localhost) ----
@@ -222,9 +277,11 @@ export const apps: AppConfig[] = [
   },
 ];
 
-export const homeWebsiteApps = apps.filter((app) => app.showOnHome && !app.androidDownload);
+export const homeWebsiteApps = apps.filter((app) => app.showOnHome && !app.androidDownload && !app.androidTest && !app.iphoneDownload);
 export const homeAndroidApps = apps.filter((app) => app.showOnHome && app.androidDownload);
-export const productionApps = apps.filter((app) => app.category === 'production');
+export const homeIphoneApps = apps.filter((app) => app.showOnHome && app.iphoneDownload);
+export const homeAndroidTestApps = apps.filter((app) => app.showOnHome && app.androidTest);
+export const productionApps = apps.filter((app) => app.category === 'production' && !app.androidDownload && !app.androidTest && !app.iphoneDownload);
 export const devApps = apps.filter((app) => app.category === 'dev');
 export const otherApps = apps.filter((app) => app.category === 'other');
 

@@ -5,12 +5,22 @@
 //    OwnerPage — dev-only admin dashboard; renders the Production and Other app
 //    sections as compact card grids plus the interactive Localhost section with
 //    per-variant port status and dev-server Start buttons.
+//
+//  3) CHANGE HISTORY
+//    2026-12-26 — heading, Production and Localhost names show the RS7 brand (BrandName);
+//                 Localhost names are black instead of each project's colour; Windows
+//                 Terminal tab titles start with RS7
+//    2026-12-26 — Production box shows a link to each privacy policy page (the only
+//                 place they are linked from)
 //==============================================================================================
 import { useState, useEffect, useCallback } from 'react'
 import AppCard from '@/components/AppCard'
+import BrandName from '@/components/BrandName'
 import type { AppConfig } from '@/config/apps'
 import { productionApps, devApps, otherApps } from '@/config/apps'
 import { startDevServer, checkPort, openInExplorer, openInVSCode } from '@/app/actions/devServer'
+import { privacyPolicies } from '@/config/privacyPolicies'
+import { BRAND_PREFIX } from '@/lib/constants'
 import { MyButton } from 'rs7-shared/MyButton'
 import MyBox from 'rs7-shared/MyBox'
 
@@ -21,11 +31,27 @@ const linkButtonClass = 'h-auto md:h-auto px-0 md:px-0 bg-transparent hover:bg-t
 const appNameLinkClass = `${linkButtonClass} text-sm font-medium`
 const projectPathLinkClass = `${linkButtonClass} text-blue-600`
 
+//
+//  One link per privacy policy page. appName holds the store name ("rs7 Bridge Quiz");
+//  its lowercase brand is dropped because BrandName adds the red RS7
+//
+const privacyLinks = privacyPolicies.map((policy) => ({
+  slug: policy.slug,
+  href: `/privacy/${policy.slug}`,
+  label: `${policy.appName.replace(new RegExp(`^${BRAND_PREFIX} `, 'i'), '')} privacy policy`,
+}))
+
 export default function OwnerPage() {
   return (
     <main className='px-6 py-10'>
-      <h1 className='text-xl font-semibold text-gray-700 mb-8 text-center'>Admin Dashboard</h1>
-      <Section title='Production' apps={productionApps} />
+      <h1 className='text-xl font-semibold mb-8 text-center'><BrandName name='Admin Dashboard' /></h1>
+      <Section title='Production' apps={productionApps} showBrandPrefix>
+        {privacyLinks.map((link) => (
+          <a key={link.slug} href={link.href} target='_blank' rel='noreferrer' className='inline-block mt-3 mr-4 text-xs hover:underline'>
+            <BrandName name={link.label} />
+          </a>
+        ))}
+      </Section>
       <Section title='Other' apps={otherApps} />
       <DevSection apps={devApps} />
     </main>
@@ -34,16 +60,31 @@ export default function OwnerPage() {
 
 //----------------------------------------------------------------------------------------------
 //  Section — generic section for production and other apps
+//    Params:  title           — section heading
+//             apps            — the app configs to render, one compact AppCard each
+//             showBrandPrefix — defaults to false; true shows RS7 before each app name
+//             children        — optional content below the cards
 //----------------------------------------------------------------------------------------------
-function Section({ title, apps }: { title: string; apps: AppConfig[] }) {
+function Section({
+  title,
+  apps,
+  showBrandPrefix = false,
+  children,
+}: {
+  title: string
+  apps: AppConfig[]
+  showBrandPrefix?: boolean
+  children?: React.ReactNode
+}) {
   return (
     <MyBox className='mb-10 bg-white shadow-sm'>
       <h2 className='text-xs font-bold uppercase tracking-widest text-green-600 mb-3'>{title}</h2>
       <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'>
         {apps.map((app) => (
-          <AppCard key={`${app.category}-${app.name}-${app.url}`} app={app} compact />
+          <AppCard key={`${app.category}-${app.name}-${app.url}`} app={app} compact showBrandPrefix={showBrandPrefix} />
         ))}
       </div>
+      {children}
     </MyBox>
   )
 }
@@ -97,17 +138,16 @@ function DevSection({ apps }: { apps: AppConfig[] }) {
           {apps.map((app) => {
             const githubUrl = app.githubRepo ? `https://github.com/richardstuart007/${app.githubRepo}` : undefined
             const vercelUrl = app.vercelProject ? `https://vercel.com/richardstuart007s-projects/${app.vercelProject}` : undefined
-            const appColor = app.color ?? '#2563eb'
+            const terminalName = `${BRAND_PREFIX} ${app.name}`
             return (
               <tr key={`dev-${app.name}`}>
                 <td className='py-1 pr-4 align-top text-sm font-medium whitespace-nowrap'>
                   {app.projectPath ? (
-                    <MyButton onClick={() => openInVSCode(app.projectPath!)} overrideClass={appNameLinkClass}
-                      style={{ color: appColor }}>
-                      {app.name}
+                    <MyButton onClick={() => openInVSCode(app.projectPath!)} overrideClass={appNameLinkClass}>
+                      <BrandName name={app.name} />
                     </MyButton>
                   ) : (
-                    <span className='text-gray-700'>{app.name}</span>
+                    <BrandName name={app.name} />
                   )}
                 </td>
                 <td className='py-1 pr-4 align-top text-xs whitespace-nowrap'>
@@ -150,7 +190,7 @@ function DevSection({ apps }: { apps: AppConfig[] }) {
                           <span className='text-gray-500'>Server:{v.port}</span>
                         )}
                         {!isRunning && app.projectPath && (
-                          <MyButton onClick={() => handleStart(app.projectPath!, v.script, app.name, app.color)}
+                          <MyButton onClick={() => handleStart(app.projectPath!, v.script, terminalName, app.color)}
                             overrideClass='ml-1 h-auto md:h-auto px-1.5 md:px-1.5 py-0.5 rounded bg-gray-100 hover:bg-blue-100 hover:text-blue-700 text-gray-600'>
                             ▶ Start
                           </MyButton>

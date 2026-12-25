@@ -6,13 +6,17 @@
 //
 //    Parameters:
 //      children — the page content to render inside the body
+//
+//  3) CHANGE HISTORY
+//    2026-12-25 — browser tab title is now DASHBOARD_TITLE ("RS7 Dashboard")
 //==============================================================================================
 import type { Metadata } from "next";
 import "./globals.css";
 import { DevLayoutHeader } from 'rs7-shared/DevLayoutHeader'
+import { DASHBOARD_TITLE } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: "Dashboard",
+  title: DASHBOARD_TITLE,
   description: "App launchpad",
 };
 

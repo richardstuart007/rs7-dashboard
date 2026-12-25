@@ -1,8 +1,7 @@
 //==============================================================================================
 //  1) DESCRIPTION
 //    PrivacyPolicyContent — the body of one app privacy policy (title, last-updated
-//    date, sections, contact). Shared by the public /privacy/[app] page and the
-//    AppCard privacy popup so both always show the same text.
+//    date, sections, contact). Shown by the public /privacy/[app] page.
 //
 //    Parameters:
 //      policy — the PrivacyPolicy entry from the privacyPolicies registry

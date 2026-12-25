@@ -3,17 +3,18 @@
 //==============================================================================================
 //  1) DESCRIPTION
 //    AppCard — clickable card linking to an app's URL, with an optional "?" help
-//    button that opens a MyPopup showing the app's HTML description.
+//    button that opens a MyPopup showing the app's HTML description and its link.
 //
 //    Parameters:
 //      app     — the app config (name, url, optional description) to render
 //      compact — defaults to false; when true, renders the smaller grid-tile
-//                variant with the URL shown beneath the name
+//                variant
 //      cardBgClass   — card background classes; defaults to "bg-white"
 //      nameTextClass — app name text colour class; defaults to "text-gray-800"
 //      showBrandPrefix — defaults to false; when true, the BRAND_PREFIX ("RS7") is
-//                        shown in small bold italic red on its own line below the name,
-//                        on the card and in the "?" popup heading
+//                        shown in red before the name (BrandName), on the card and in
+//                        the "?" popup heading. Full-size cards use its onDark colours,
+//                        so give them a dark cardBgClass
 //
 //  3) CHANGE HISTORY
 //    2026-10-24 — new optional cardBgClass / nameTextClass props (defaults keep
@@ -22,22 +23,19 @@
 //                 is set; opens the policy in a MyPopup (same content as /privacy/[app])
 //    2026-12-17 — new optional showBrandPrefix prop (default false) shows the RS7
 //                 brand below the name on the card and in the "?" popup heading
+//    2026-12-25 — the "?" popup shows the card's full link (app.url) below the description
+//    2026-12-26 — compact cards and the "?" popup heading show the brand before the name
+//                 through BrandName
+//    2026-12-26 — full-size cards also show the brand before the name, on the same line
+//    2026-12-26 — full-size cards are 68px high (taller only if the name wraps); compact
+//                 cards no longer show the URL (it is in the "?" popup); privacy policy
+//                 link and popup removed
 //==============================================================================================
 import { useState } from "react";
 import type { AppConfig } from "@/config/apps";
 import MyPopup from "rs7-shared/MyPopup";
 import { MyButton } from "rs7-shared/MyButton";
-import { getPrivacyPolicy } from "@/config/privacyPolicies";
-import PrivacyPolicyContent from "@/components/PrivacyPolicyContent";
-import { BRAND_PREFIX } from "@/lib/constants";
-
-//
-//  Brand: small bold italic red, on its own line below the name — red-400 on the
-//  dark card tiles (a darker red is unreadable on dark blue/green), red-600 on the
-//  white "?" popup
-//
-const BRAND_CARD_CLASS = "block mt-1 text-sm font-bold italic tracking-widest text-red-400";
-const BRAND_POPUP_CLASS = "block mt-1 text-sm font-bold italic tracking-widest text-red-600";
+import BrandName from "@/components/BrandName";
 
 export default function AppCard({
   app,
@@ -53,10 +51,9 @@ export default function AppCard({
   showBrandPrefix?: boolean;
 }) {
   const [helpOpen, setHelpOpen] = useState(false);
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const privacyPolicy = app.privacySlug ? getPrivacyPolicy(app.privacySlug) : undefined;
-  const cardBrandPrefix = showBrandPrefix ? <span className={BRAND_CARD_CLASS}>{BRAND_PREFIX}</span> : null;
-  const popupBrandPrefix = showBrandPrefix ? <span className={BRAND_POPUP_CLASS}>{BRAND_PREFIX}</span> : null;
+  const popupName = showBrandPrefix ? <BrandName name={app.name} /> : app.name;
+  const cardName = showBrandPrefix ? <BrandName name={app.name} onDark={!compact} /> : app.name;
+  const cardSizeClass = compact ? "p-3" : "min-h-[68px] px-8 py-2";
 
   return (
     <>
@@ -66,17 +63,13 @@ export default function AppCard({
           target="_blank"
           rel="noopener noreferrer"
           className={`
-            block ${cardBgClass} border border-gray-200 rounded-lg text-center
+            flex items-center justify-center ${cardBgClass} border border-gray-200 rounded-lg text-center
             shadow-sm transition-all duration-200
             hover:shadow-md hover:border-gray-400
-            ${compact ? 'p-3' : 'p-8'}
+            ${cardSizeClass}
           `}
         >
-          <span className={`font-medium ${nameTextClass} ${compact ? 'text-sm' : 'text-lg'}`}>{app.name}</span>
-          {cardBrandPrefix}
-          {compact && (
-            <p className="text-xs text-gray-400 truncate mt-0.5">{app.url}</p>
-          )}
+          <span className={`font-medium ${nameTextClass} ${compact ? 'text-sm' : 'text-lg'}`}>{cardName}</span>
         </a>
 
         {app.description && (
@@ -88,29 +81,22 @@ export default function AppCard({
             ?
           </MyButton>
         )}
-
-        {privacyPolicy && (
-          <MyButton
-            onClick={() => setPrivacyOpen(true)}
-            overrideClass="mx-auto mt-1 h-auto md:h-auto px-0 md:px-0 bg-transparent hover:bg-transparent text-xs text-gray-500 hover:text-gray-800 underline"
-          >
-            Privacy policy
-          </MyButton>
-        )}
       </div>
 
-      {privacyPolicy && (
-        <MyPopup isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} closeOnBackdropClick overrideClass="max-w-3xl">
-          <PrivacyPolicyContent policy={privacyPolicy} />
-        </MyPopup>
-      )}
-
       <MyPopup isOpen={helpOpen} onClose={() => setHelpOpen(false)} closeOnBackdropClick overrideClass="max-w-3xl">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">{app.name}{popupBrandPrefix}</h2>
+        <h2 className="text-lg font-semibold text-gray-900 mb-4">{popupName}</h2>
         <div
           className="text-sm text-gray-700 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: app.description ?? "" }}
         />
+        {app.url && (
+          <p className="mt-4 text-sm text-gray-700">
+            <span className="font-semibold text-gray-900">Link: </span>
+            <a href={app.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline break-all">
+              {app.url}
+            </a>
+          </p>
+        )}
       </MyPopup>
     </>
   );
